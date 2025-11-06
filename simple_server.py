@@ -2,9 +2,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 class SimpleHandler(BaseHTTPRequestHandler):
     def do_GET(self):
+        print("HTTP метод:", self.command)          
         print("Отримано запит до:", self.path)
         print("Заголовки запиту:")
         print(self.headers)
+
         self.send_response(200)
         self.send_header("Content-type", "text/html; charset=utf-8")
         self.end_headers()
